@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.18.0] - 2026-12-01
+
+Schema sync with the Claude Code documentation, from the weekly docs check (issue #35).
+
+### Added
+- **`REPL` subagent tool** from the [tools reference](https://code.claude.com/docs/en/tools-reference): runs the JavaScript that Claude writes in Code Mode, available only when Code Mode is on (Code Mode itself requires Claude Code v2.1.323+, or v2.1.331+ with a cloud provider). Tool calls made in that code are checked per the Code Mode permission checks, and background subagents keep the tool — so it is a valid `tools` value, not an `EndConversation`-style exclusion. Recorded in the schema's `notes` as `replTool`, in `validate-config.sh`'s `VALID_TOOLS`, and in the `SKILL.md` and `claude-code-reference.md` inline tool lists.
+- **`PreSkillShellCommand` hook event** from the [hooks reference](https://code.claude.com/docs/en/hooks): fires before a skill's injected shell command runs, after the permission check (including in `bypassPermissions` mode), and **can block the command** (exit 2, `permissionDecision: "deny"`, or top-level `decision: "block"`; the skill still loads, and Claude reads `[not run: blocked by hook: <reason>]` in place of the command's output). Matcher is the tool that runs the injected command — `Bash` or `PowerShell`, so `Bash|PowerShell` covers both. It accepts `command`, `http`, and `mcp_tool` handlers only: a `prompt` or `agent` hook configured on it cannot run, and Claude Code blocks each matching command — hence the `commandHttpMcpToolOnly` tier. A failing or timed-out hook does not block unless `onFailure: "block"`; in a Code Mode session where code already ran, a timeout blocks by default. Input carries `tool_name`, `tool_input.command`, `tool_use_id`, `command_name`, `command_source`, and `invoked_by`. Recorded in `hooks.json` (`validEvents`, `eventHandlerSupport`, `exitCode2BehaviorPerEvent.blocking`, `matchersByEvent`) and in `validate-config.sh`'s `VALID_HOOK_EVENTS`.
+- **Structure tests `STRUCT-169`..`STRUCT-173`**: `REPL` accepted by validation and present in the subagent schema with its notes entry; `PreSkillShellCommand` accepted by validation and present in the hooks schema. `STRUCT-64` now asserts 34 events.
+
+### Notes
+- MINOR bump (additive): one new tool value and one new event value; every previously valid configuration stays valid.
+- `EndConversation` stays out of the subagent schema (settled in 2.14.0 for issue #23, pinned by `STRUCT-139`/`STRUCT-140`/`STRUCT-150` and subtracted by the workflow's `IGNORED_DOCS_TOOLS`); `TeamCreate`/`TeamDelete` remain in the schema though the tools-reference table does not list them (2 tools, under the workflow's report threshold of 2 — report only, no removal).
+- Older Claude Code versions (e.g. v2.1.331) warn `Unknown hook event "PreSkillShellCommand"` and ignore it; the schema note recommends pinning `requiredMinimumVersion` when the hook must run.
+
 ## [2.17.0] - 2026-11-24
 
 Schema sync with the Claude Code documentation, from the weekly docs check (issue #33).

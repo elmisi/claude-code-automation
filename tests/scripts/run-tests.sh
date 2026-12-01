@@ -518,12 +518,12 @@ run_structure_tests() {
     # ============================================
     log_info "Testing schema contents are up-to-date..."
 
-    # Verify hooks schema has all 33 events
+    # Verify hooks schema has all 34 events
     local hook_events=$(jq '.validEvents | length' "$PROJECT_ROOT/plugins/automate/schemas/hooks.json")
-    if [ "$hook_events" -eq 33 ]; then
-        log_success "STRUCT-64: hooks schema has 33 events"
+    if [ "$hook_events" -eq 34 ]; then
+        log_success "STRUCT-64: hooks schema has 34 events"
     else
-        log_fail "STRUCT-64: hooks schema has $hook_events events (expected 33)"
+        log_fail "STRUCT-64: hooks schema has $hook_events events (expected 34)"
     fi
 
     # Verify hooks schema has http type
@@ -869,6 +869,29 @@ run_structure_tests() {
 
     assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/subagents.json" \
         'suggestSkillsTool' "STRUCT-168: subagent schema documents the SuggestSkills tool"
+
+    # ============================================
+    # DOCS SYNC 2026-12-01 (issue #35): REPL tool
+    # and PreSkillShellCommand hook event
+    # ============================================
+    log_info "Testing REPL subagent tool and PreSkillShellCommand hook event..."
+
+    assert_validation_passes "$VALIDATE" subagent \
+        "$(printf -- '---\nname: test\ndescription: test\ntools: REPL\n---\nContent')" \
+        "STRUCT-169: accept REPL tool in subagent"
+
+    assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/subagents.json" \
+        '"REPL"' "STRUCT-170: subagent schema includes REPL tool"
+
+    assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/subagents.json" \
+        'replTool' "STRUCT-171: subagent schema documents the REPL tool"
+
+    assert_validation_passes "$VALIDATE" hooks \
+        '{"hooks":{"PreSkillShellCommand":[{"matcher":"Bash|PowerShell","hooks":[{"type":"command","command":"/bin/true"}]}]}}' \
+        "STRUCT-172: accept PreSkillShellCommand hook event"
+
+    assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/hooks.json" \
+        '"PreSkillShellCommand"' "STRUCT-173: hooks schema includes PreSkillShellCommand event"
 
     # ============================================
     # SETUP EVENT TESTS (2026-05-01)

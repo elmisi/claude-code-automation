@@ -26,7 +26,7 @@
           "Agent", "Artifact", "AskUserQuestion", "Bash", "CronCreate", "CronDelete", "CronList",
           "Edit", "EnterPlanMode", "EnterWorktree", "ExitPlanMode", "ExitWorktree",
           "Glob", "Grep", "ListAgents", "ListMcpResourcesTool", "ListPlugins", "ListSkills", "LSP", "Monitor", "NotebookEdit", "PowerShell",
-          "PushNotification", "Read", "ReadMcpResourceTool", "RemoteTrigger", "ReportFindings",
+          "PushNotification", "Read", "ReadMcpResourceTool", "RemoteTrigger", "REPL", "ReportFindings",
           "ScheduleWakeup", "SearchPlugins", "SearchSkills", "SendFeedback", "SendMessage", "SendUserFile", "ShareOnboardingGuide", "Skill", "SubagentHandback", "SuggestPluginInstall", "SuggestSkills", "TaskCreate", "TaskGet",
           "TaskList", "TaskOutput", "TaskStop", "TaskUpdate", "TeamCreate", "TeamDelete",
           "TodoWrite", "ToolSearch", "WaitForMcpServers", "WebFetch", "WebSearch", "Workflow", "Write"
@@ -167,6 +167,7 @@
     "searchSkillsTool": "SearchSkills searches claude.ai skills, available in the same sessions as ListPlugins. Background subagents keep it.",
     "suggestPluginInstallTool": "SuggestPluginInstall shows a card of suggested plugins you can add, available in the same sessions as ListPlugins (cloud session or desktop app; not available on third-party providers).",
     "suggestSkillsTool": "SuggestSkills shows a card of claude.ai skills you can add, available in the same sessions as ListPlugins.",
+    "replTool": "REPL runs the JavaScript that Claude writes in Code Mode. Available only when Code Mode is on (Code Mode itself requires Claude Code v2.1.323+, or v2.1.331+ with a cloud provider). Tool calls made in that code are checked per the Code Mode permission checks. Background subagents keep the tool.",
     "disableSubagent": "Deny specific subagents via permissions: Agent(Explore), Agent(my-custom-agent)",
     "pluginSecurity": "Plugin subagents ignore hooks, mcpServers, and permissionMode fields for security.",
     "subagentModelOverride": "CLAUDE_CODE_SUBAGENT_MODEL env var overrides subagent model at the highest priority."
