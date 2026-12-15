@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.19.0] - 2026-12-15
+
+Schema sync with the Claude Code documentation, from the weekly docs check (issue #37).
+
+### Added
+- **`Interrupt` hook event** from the [hooks reference](https://code.claude.com/docs/en/hooks): runs when an interrupt ends Claude's turn in the main conversation, such as pressing Esc; requires Claude Code v2.1.335+. Use it to log an interrupted turn or clean up after one. It has **no decision control**: apart from `terminalSequence`, Claude Code ignores the hook's output and exit code (recorded in `exitCode2BehaviorPerEvent.nonBlocking.note`, like `StopFailure`). The matcher is the interrupt `source` — `user` (a person stops the turn, or the request doesn't say who sent it, e.g. an Agent SDK `interrupt()` call), `session` (Claude in another session stops the turn), `system` (a hook, plugin, permission check or service stops the turn). Input adds `reason` (`stop`, `permission_denied`, `rewind`, `other`) and optional `via` (`terminal`, `client`). It accepts `command`, `http` and `mcp_tool` handlers only, its default timeout is 30s, and it does not run while Claude Code is exiting or when the turn is interrupted by sending queued messages with Ctrl+Enter. Recorded in `hooks.json` (`validEvents`, `eventHandlerSupport.commandHttpMcpToolOnly`, `exitCode2BehaviorPerEvent`, `matchersByEvent`, `hookInput`) and in `validate-config.sh`'s `VALID_HOOK_EVENTS`.
+- **Structure tests `STRUCT-174`..`STRUCT-177`**: `Interrupt` accepted by validation (with and without a source matcher) and present in the hooks schema with its version requirement. `STRUCT-64` now asserts 35 events.
+
+### Changed
+- `PreSkillShellCommand` (added in 2.18.0) was missing from two inline event lists the sync pattern keeps in step: the `claude-code-reference.md` "Valid Events" table and the `SKILL.md` "Valid hook events" line. Both now include it; the same lists gain `Interrupt`.
+
+### Notes
+- MINOR bump (additive): one new event value; every previously valid configuration stays valid.
+- Docs diff at run time: `Interrupt` was the only new event; no new tools. `TeamCreate`/`TeamDelete` remain in the schema though the tools-reference table does not list them (2 tools, under the workflow's report threshold of 2 — report only, no removal). `EndConversation` stays out of the subagent schema (settled in 2.14.0 for issue #23, pinned by `STRUCT-139`/`STRUCT-140`/`STRUCT-150` and subtracted by the workflow's `IGNORED_DOCS_TOOLS`).
+- The top-level `CLAUDE.md` "Hook events" bullet still says 33 events: it is a protected agent-instruction file and could not be updated by the unattended docs-sync run — needs a manual edit (or an approved one) to match.
+
 ## [2.18.0] - 2026-12-01
 
 Schema sync with the Claude Code documentation, from the weekly docs check (issue #35).

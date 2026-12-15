@@ -518,12 +518,12 @@ run_structure_tests() {
     # ============================================
     log_info "Testing schema contents are up-to-date..."
 
-    # Verify hooks schema has all 34 events
+    # Verify hooks schema has all 35 events
     local hook_events=$(jq '.validEvents | length' "$PROJECT_ROOT/plugins/automate/schemas/hooks.json")
-    if [ "$hook_events" -eq 34 ]; then
-        log_success "STRUCT-64: hooks schema has 34 events"
+    if [ "$hook_events" -eq 35 ]; then
+        log_success "STRUCT-64: hooks schema has 35 events"
     else
-        log_fail "STRUCT-64: hooks schema has $hook_events events (expected 34)"
+        log_fail "STRUCT-64: hooks schema has $hook_events events (expected 35)"
     fi
 
     # Verify hooks schema has http type
@@ -892,6 +892,25 @@ run_structure_tests() {
 
     assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/hooks.json" \
         '"PreSkillShellCommand"' "STRUCT-173: hooks schema includes PreSkillShellCommand event"
+
+    # ============================================
+    # DOCS SYNC 2026-12-15 (issue #37): Interrupt hook event
+    # ============================================
+    log_info "Testing Interrupt hook event..."
+
+    assert_validation_passes "$VALIDATE" hooks \
+        '{"hooks":{"Interrupt":[{"matcher":"user","hooks":[{"type":"command","command":"jq -c . >> ~/interrupts.log"}]}]}}' \
+        "STRUCT-174: accept Interrupt hook event with source matcher"
+
+    assert_validation_passes "$VALIDATE" hooks \
+        '{"hooks":{"Interrupt":[{"hooks":[{"type":"command","command":"/bin/true"}]}]}}' \
+        "STRUCT-175: accept Interrupt hook event without matcher"
+
+    assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/hooks.json" \
+        '"Interrupt"' "STRUCT-176: hooks schema includes Interrupt event"
+
+    assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/hooks.json" \
+        'v2.1.335' "STRUCT-177: hooks schema documents the Interrupt version requirement"
 
     # ============================================
     # SETUP EVENT TESTS (2026-05-01)
