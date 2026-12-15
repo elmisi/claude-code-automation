@@ -84,6 +84,8 @@ Location: `.claude/settings.json` or `~/.claude/settings.json`
 | `PostToolBatch` | After full batch of parallel tool calls resolves | (no matcher, can block next model call) |
 | `UserPromptExpansion` | User-typed slash command expands into prompt | Command name (can block expansion) |
 | `Setup` | Fires with `--init-only` or `--init`/`--maintenance` in `-p` mode | `init`, `maintenance` (command type only, cannot block) |
+| `PreSkillShellCommand` | Before a skill's injected shell command runs (after the permission check, including `bypassPermissions`) | `Bash`, `PowerShell`, `Bash\|PowerShell` (can block the command) |
+| `Interrupt` | When an interrupt ends Claude's turn in the main conversation, e.g. Esc (v2.1.335+) | `user`, `session`, `system` (no decision control — output ignored except `terminalSequence`; 30s timeout) |
 
 ### Invalid Events (DO NOT USE)
 
@@ -108,7 +110,7 @@ Not every event accepts every type:
 | Events | Types accepted |
 |--------|----------------|
 | `PreToolUse`, `PostToolUse`, `PostToolUseFailure`, `PostToolBatch`, `PermissionRequest`, `PermissionDenied`, `UserPromptSubmit`, `UserPromptExpansion`, `Stop`, `SubagentStop`, `TaskCreated`, `TaskCompleted`, `TeammateIdle` | all five |
-| `SessionEnd`, `Notification`, `MessageDisplay`, `SubagentStart`, `StopFailure`, `PreCompact`, `PostCompact`, `PreModelSwitch`, `PostModelSwitch`, `ConfigChange`, `InstructionsLoaded`, `CwdChanged`, `DirectoryAdded`, `FileChanged`, `WorktreeCreate`, `WorktreeRemove`, `Elicitation`, `ElicitationResult` | `command`, `http`, `mcp_tool` |
+| `SessionEnd`, `Notification`, `MessageDisplay`, `SubagentStart`, `StopFailure`, `Interrupt`, `PreCompact`, `PostCompact`, `PreModelSwitch`, `PostModelSwitch`, `ConfigChange`, `InstructionsLoaded`, `CwdChanged`, `DirectoryAdded`, `FileChanged`, `WorktreeCreate`, `WorktreeRemove`, `Elicitation`, `ElicitationResult`, `PreSkillShellCommand` | `command`, `http`, `mcp_tool` |
 | `SessionStart`, `Setup` | `command`, `mcp_tool` |
 
 `mcp_tool` hooks need the named server already connected. `SessionStart` and `Setup` usually fire before MCP servers finish connecting, so an `mcp_tool` hook there gets a non-blocking "not connected" error on its first run.

@@ -430,6 +430,7 @@ Same pattern:
 - `MessageDisplay` - While assistant text streams to the user (no matcher; non-blocking; replace shown text via hookSpecificOutput.displayContent — display only; 10s timeout)
 - `Stop` - When Claude finishes responding (no matcher)
 - `StopFailure` - When turn ends due to API error (matchers: rate_limit, authentication_failed, billing_error, invalid_request, server_error, max_output_tokens, unknown; output ignored)
+- `Interrupt` - When an interrupt ends Claude's turn in the main conversation, e.g. Esc, v2.1.335+ (matchers: user, session, system; no decision control — output ignored except terminalSequence; 30s timeout)
 - `PreCompact` - Before context compaction (matchers: manual, auto)
 - `PostCompact` - After context compaction completes (matchers: manual, auto)
 - `PreModelSwitch` - Before a requested model switch is applied, v2.1.251+ (matchers: canonical target model name, e.g. `claude-opus-5`, `.*opus.*`; exit 2 or permissionDecision allow/deny/ask blocks the switch)
@@ -450,6 +451,7 @@ Same pattern:
 - `PermissionDenied` - When user denies a permission request (matchers: tool name; non-blocking, informational)
 - `PostToolBatch` - After a full batch of parallel tool calls resolves (no matcher; can block next model call or add context)
 - `UserPromptExpansion` - When a user-typed slash command expands into a prompt (matchers: command name; can block expansion or add context)
+- `PreSkillShellCommand` - Before a skill's injected shell command runs, after the permission check (matchers: Bash, PowerShell, Bash|PowerShell; command/http/mcp_tool only; a failing or timed-out hook does not block unless onFailure: "block")
 - `Setup` - Fires with `--init-only`, or `--init`/`--maintenance` in `-p` mode (matchers: init, maintenance; command type only, cannot block)
 
 **NEVER use these (they don't exist):**
@@ -877,7 +879,7 @@ Only after ALL verifications pass:
 - CLAUDE.md instructions are advisory, not guaranteed. If certainty is needed, use Hook.
 - Hooks are scripts, they don't have access to Claude's intelligence. For complex logic, combine Hook + Skill.
 - Subagents consume extra tokens but preserve the main context.
-- Valid hook events (33): SessionStart, SessionEnd, UserPromptSubmit, UserPromptExpansion, PreToolUse, PostToolUse, PostToolUseFailure, PostToolBatch, PermissionRequest, PermissionDenied, Notification, MessageDisplay, Stop, StopFailure, PreCompact, PostCompact, PreModelSwitch, PostModelSwitch, SubagentStart, SubagentStop, TeammateIdle, TaskCreated, TaskCompleted, ConfigChange, InstructionsLoaded, WorktreeCreate, WorktreeRemove, Elicitation, ElicitationResult, CwdChanged, DirectoryAdded, FileChanged, Setup
+- Valid hook events (35): SessionStart, SessionEnd, UserPromptSubmit, UserPromptExpansion, PreToolUse, PostToolUse, PostToolUseFailure, PostToolBatch, PermissionRequest, PermissionDenied, Notification, MessageDisplay, Stop, StopFailure, PreCompact, PostCompact, PreModelSwitch, PostModelSwitch, SubagentStart, SubagentStop, TeammateIdle, TaskCreated, TaskCompleted, ConfigChange, InstructionsLoaded, WorktreeCreate, WorktreeRemove, Elicitation, ElicitationResult, CwdChanged, DirectoryAdded, FileChanged, Setup, PreSkillShellCommand, Interrupt
 - All automations are tracked in `~/.claude/automations-registry.json` for management with list/edit/delete/export/import.
 - Agent Teams require `CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS=1` and are experimental. The feature may change or be removed.
 - MCP tools appear as `mcp__<server>__<tool>` in Claude and can be matched in hooks using `"matcher": "mcp__servername__.*"`.

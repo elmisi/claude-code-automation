@@ -87,6 +87,7 @@ VALID_HOOK_EVENTS=(
     "PreModelSwitch"
     "PostModelSwitch"
     "PreSkillShellCommand"
+    "Interrupt"
 )
 
 # Invalid/non-existent hook events (common mistakes)
