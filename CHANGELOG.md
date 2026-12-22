@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.20.0] - 2026-12-22
+
+Schema sync with the Claude Code documentation, from the weekly docs check (issue #39).
+
+### Added
+- **Six subagent tools** from the [tools reference](https://code.claude.com/docs/en/tools-reference): `CodeHost` (posts a comment, resolves a thread, or re-runs a failed GitLab or Azure DevOps check, under your name; available only during a `/ship` or `/steward` watch on GitLab, Bitbucket, or Azure DevOps, except a limited watch; requires Claude Code v2.1.348+), `ListConnectors` (lists the claude.ai connectors installed for your account; cloud sessions only), `McpEvents` (lists the events that connected MCP servers offer and subscribes to one), `ReadNotifications` (reads MCP events and the notifications queued for a cloud or Remote Control session), `SearchMcpRegistry` (searches the claude.ai connectors by keyword; cloud sessions only), and `SuggestConnectors` (shows a card of suggested connectors taken from `SearchMcpRegistry` results; cloud sessions only). `CodeHost` is recorded in the schema's `notes` as `codeHostTool` with the caveat that the [sub-agents docs](https://code.claude.com/docs/en/sub-agents) list it among the tools removed from a subagent's tool pool even when named in the `tools` field — it only acts in a main-conversation watch session. The other five are recorded as `listConnectorsTool`, `mcpEventsTool`, `readNotificationsTool`, `searchMcpRegistryTool`, and `suggestConnectorsTool`. All six are in `validate-config.sh`'s `VALID_TOOLS` and in the `SKILL.md` and `claude-code-reference.md` inline tool lists.
+- **Structure tests `STRUCT-178`..`STRUCT-191`**: each tool accepted by validation (in two grouped subagent frontmatters), present in the subagent schema, and documented in the schema's notes.
+
+### Notes
+- MINOR bump (additive): six new tool values; every previously valid configuration stays valid.
+- Judgment call on `CodeHost`: the sub-agents docs now list it in the first filter that removes tools "even when listed in the `tools` field" — the same list that also names `AskUserQuestion`, `EnterPlanMode`, `ScheduleWakeup`, `WaitForMcpServers`, and `Workflow`, all of which remain valid `tools` values. The docs give no `EndConversation`-style rationale that the tool cannot work at all in a subagent (no "subagents never receive it" functional-impossibility clause), so it is accepted like every other docs-table tool, with the watch-session caveat recorded in the note instead of an exclusion.
+- `EndConversation` stays out of the subagent schema (settled in 2.14.0 for issue #23, pinned by `STRUCT-139`/`STRUCT-140`/`STRUCT-150` and subtracted by the workflow's `IGNORED_DOCS_TOOLS`); `TeamCreate`/`TeamDelete` remain in the schema though the tools-reference table does not list them (2 tools, under the workflow's report threshold of 2 — report only, no removal). No hook events changed, so `plugins/automate/schemas/hooks.json` is untouched.
+- The top-level `CLAUDE.md` "Subagent tools" and "Hook events" bullets could not be updated by this unattended docs-sync run (protected agent-instruction file, no approval available): the "Subagent tools" bullet is missing the six new tools plus the seven added in 2.17.0/2.18.0 (`ListPlugins`, `ListSkills`, `REPL`, `SearchPlugins`, `SearchSkills`, `SuggestPluginInstall`, `SuggestSkills`), and the "Hook events" bullet still says 33 events (actual: 35, missing `Interrupt` and `PreSkillShellCommand`). Needs a manual (or approved) edit to match.
+
 ## [2.19.0] - 2026-12-15
 
 Schema sync with the Claude Code documentation, from the weekly docs check (issue #37).
