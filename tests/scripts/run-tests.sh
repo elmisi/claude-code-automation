@@ -913,6 +913,57 @@ run_structure_tests() {
         'v2.1.335' "STRUCT-177: hooks schema documents the Interrupt version requirement"
 
     # ============================================
+    # DOCS SYNC 2026-12-22 (issue #39): CodeHost,
+    # ListConnectors, McpEvents, ReadNotifications,
+    # SearchMcpRegistry, SuggestConnectors
+    # ============================================
+    log_info "Testing CodeHost, ListConnectors, McpEvents, ReadNotifications, SearchMcpRegistry, SuggestConnectors..."
+
+    assert_validation_passes "$VALIDATE" subagent \
+        "$(printf -- '---\nname: test\ndescription: test\ntools: CodeHost, McpEvents, ReadNotifications\n---\nContent')" \
+        "STRUCT-178: accept CodeHost/McpEvents/ReadNotifications tools in subagent"
+
+    assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/subagents.json" \
+        '"CodeHost"' "STRUCT-179: subagent schema includes CodeHost tool"
+
+    assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/subagents.json" \
+        'codeHostTool' "STRUCT-180: subagent schema documents the CodeHost tool"
+
+    assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/subagents.json" \
+        '"McpEvents"' "STRUCT-181: subagent schema includes McpEvents tool"
+
+    assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/subagents.json" \
+        'mcpEventsTool' "STRUCT-182: subagent schema documents the McpEvents tool"
+
+    assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/subagents.json" \
+        '"ReadNotifications"' "STRUCT-183: subagent schema includes ReadNotifications tool"
+
+    assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/subagents.json" \
+        'readNotificationsTool' "STRUCT-184: subagent schema documents the ReadNotifications tool"
+
+    assert_validation_passes "$VALIDATE" subagent \
+        "$(printf -- '---\nname: test\ndescription: test\ntools: ListConnectors, SearchMcpRegistry, SuggestConnectors\n---\nContent')" \
+        "STRUCT-185: accept ListConnectors/SearchMcpRegistry/SuggestConnectors tools in subagent"
+
+    assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/subagents.json" \
+        '"ListConnectors"' "STRUCT-186: subagent schema includes ListConnectors tool"
+
+    assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/subagents.json" \
+        'listConnectorsTool' "STRUCT-187: subagent schema documents the ListConnectors tool"
+
+    assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/subagents.json" \
+        '"SearchMcpRegistry"' "STRUCT-188: subagent schema includes SearchMcpRegistry tool"
+
+    assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/subagents.json" \
+        'searchMcpRegistryTool' "STRUCT-189: subagent schema documents the SearchMcpRegistry tool"
+
+    assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/subagents.json" \
+        '"SuggestConnectors"' "STRUCT-190: subagent schema includes SuggestConnectors tool"
+
+    assert_file_contains "$PROJECT_ROOT/plugins/automate/schemas/subagents.json" \
+        'suggestConnectorsTool' "STRUCT-191: subagent schema documents the SuggestConnectors tool"
+
+    # ============================================
     # SETUP EVENT TESTS (2026-05-01)
     # ============================================
     log_info "Testing Setup hook event..."

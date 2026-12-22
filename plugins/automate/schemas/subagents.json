@@ -23,11 +23,11 @@
         "type": "string",
         "description": "Comma-separated list of allowed tools. By default, subagents inherit all tools from the main conversation including MCP tools.",
         "validValues": [
-          "Agent", "Artifact", "AskUserQuestion", "Bash", "CronCreate", "CronDelete", "CronList",
+          "Agent", "Artifact", "AskUserQuestion", "Bash", "CodeHost", "CronCreate", "CronDelete", "CronList",
           "Edit", "EnterPlanMode", "EnterWorktree", "ExitPlanMode", "ExitWorktree",
-          "Glob", "Grep", "ListAgents", "ListMcpResourcesTool", "ListPlugins", "ListSkills", "LSP", "Monitor", "NotebookEdit", "PowerShell",
-          "PushNotification", "Read", "ReadMcpResourceTool", "RemoteTrigger", "REPL", "ReportFindings",
-          "ScheduleWakeup", "SearchPlugins", "SearchSkills", "SendFeedback", "SendMessage", "SendUserFile", "ShareOnboardingGuide", "Skill", "SubagentHandback", "SuggestPluginInstall", "SuggestSkills", "TaskCreate", "TaskGet",
+          "Glob", "Grep", "ListAgents", "ListConnectors", "ListMcpResourcesTool", "ListPlugins", "ListSkills", "LSP", "McpEvents", "Monitor", "NotebookEdit", "PowerShell",
+          "PushNotification", "Read", "ReadMcpResourceTool", "ReadNotifications", "RemoteTrigger", "REPL", "ReportFindings",
+          "ScheduleWakeup", "SearchMcpRegistry", "SearchPlugins", "SearchSkills", "SendFeedback", "SendMessage", "SendUserFile", "ShareOnboardingGuide", "Skill", "SubagentHandback", "SuggestConnectors", "SuggestPluginInstall", "SuggestSkills", "TaskCreate", "TaskGet",
           "TaskList", "TaskOutput", "TaskStop", "TaskUpdate", "TeamCreate", "TeamDelete",
           "TodoWrite", "ToolSearch", "WaitForMcpServers", "WebFetch", "WebSearch", "Workflow", "Write"
         ],
@@ -168,6 +168,12 @@
     "suggestPluginInstallTool": "SuggestPluginInstall shows a card of suggested plugins you can add, available in the same sessions as ListPlugins (cloud session or desktop app; not available on third-party providers).",
     "suggestSkillsTool": "SuggestSkills shows a card of claude.ai skills you can add, available in the same sessions as ListPlugins.",
     "replTool": "REPL runs the JavaScript that Claude writes in Code Mode. Available only when Code Mode is on (Code Mode itself requires Claude Code v2.1.323+, or v2.1.331+ with a cloud provider). Tool calls made in that code are checked per the Code Mode permission checks. Background subagents keep the tool.",
+    "codeHostTool": "CodeHost posts a comment, resolves a thread, or re-runs a failed GitLab or Azure DevOps check, under your name. Available only during a /ship or /steward watch on GitLab, Bitbucket, or Azure DevOps (except a limited watch); requires Claude Code v2.1.348+. The sub-agents docs list it among the tools removed from a subagent's tool pool even when named in the tools field, so it only acts in a main-conversation watch session.",
+    "listConnectorsTool": "ListConnectors lists the claude.ai connectors installed for your account. Cloud sessions only.",
+    "mcpEventsTool": "McpEvents lists the events that connected MCP servers offer and subscribes to one of them. See the MCP events section of the MCP docs.",
+    "readNotificationsTool": "ReadNotifications reads the MCP events and the notifications queued for a cloud or Remote Control session.",
+    "searchMcpRegistryTool": "SearchMcpRegistry searches the claude.ai connectors (MCP registry) by keyword. Cloud sessions only.",
+    "suggestConnectorsTool": "SuggestConnectors shows a card of suggested connectors taken from SearchMcpRegistry results. Cloud sessions only.",
     "disableSubagent": "Deny specific subagents via permissions: Agent(Explore), Agent(my-custom-agent)",
     "pluginSecurity": "Plugin subagents ignore hooks, mcpServers, and permissionMode fields for security.",
     "subagentModelOverride": "CLAUDE_CODE_SUBAGENT_MODEL env var overrides subagent model at the highest priority."

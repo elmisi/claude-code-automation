@@ -108,7 +108,7 @@ INVALID_HOOK_EVENTS=(
 VALID_HOOK_TYPES=("command" "http" "mcp_tool" "prompt" "agent")
 
 # Valid subagent tools
-VALID_TOOLS=("Agent" "Artifact" "AskUserQuestion" "Bash" "CronCreate" "CronDelete" "CronList" "Edit" "EnterPlanMode" "EnterWorktree" "ExitPlanMode" "ExitWorktree" "Glob" "Grep" "ListAgents" "ListMcpResourcesTool" "ListPlugins" "ListSkills" "LSP" "Monitor" "NotebookEdit" "PowerShell" "PushNotification" "Read" "ReadMcpResourceTool" "RemoteTrigger" "REPL" "ReportFindings" "ScheduleWakeup" "SearchPlugins" "SearchSkills" "SendFeedback" "SendMessage" "SendUserFile" "ShareOnboardingGuide" "Skill" "SubagentHandback" "SuggestPluginInstall" "SuggestSkills" "TaskCreate" "TaskGet" "TaskList" "TaskOutput" "TaskStop" "TaskUpdate" "TeamCreate" "TeamDelete" "TodoWrite" "ToolSearch" "WaitForMcpServers" "WebFetch" "WebSearch" "Workflow" "Write")
+VALID_TOOLS=("Agent" "Artifact" "AskUserQuestion" "Bash" "CodeHost" "CronCreate" "CronDelete" "CronList" "Edit" "EnterPlanMode" "EnterWorktree" "ExitPlanMode" "ExitWorktree" "Glob" "Grep" "ListAgents" "ListConnectors" "ListMcpResourcesTool" "ListPlugins" "ListSkills" "LSP" "McpEvents" "Monitor" "NotebookEdit" "PowerShell" "PushNotification" "Read" "ReadMcpResourceTool" "ReadNotifications" "RemoteTrigger" "REPL" "ReportFindings" "ScheduleWakeup" "SearchMcpRegistry" "SearchPlugins" "SearchSkills" "SendFeedback" "SendMessage" "SendUserFile" "ShareOnboardingGuide" "Skill" "SubagentHandback" "SuggestConnectors" "SuggestPluginInstall" "SuggestSkills" "TaskCreate" "TaskGet" "TaskList" "TaskOutput" "TaskStop" "TaskUpdate" "TeamCreate" "TeamDelete" "TodoWrite" "ToolSearch" "WaitForMcpServers" "WebFetch" "WebSearch" "Workflow" "Write")
 
 # Valid models
 VALID_MODELS=("opus" "sonnet" "haiku" "inherit")
